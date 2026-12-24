@@ -14,13 +14,14 @@ import (
 	"errors"
 )
 
-const LOG_OPTIONS byte = 	0x00000000 // base for log options
-const LOG_DATEFILE byte = 	0x00000001 // if this bit is present, the log will keep a separate log for the day
-const LOGDBG_HOOKS byte = 	0x00000010 // if this bit is present, webhook setup will be disabled
-
+// we've gotta use uint32 instead of byte here, too small
+const LOG_OPTIONS uint32 = 		0x00000000 // base for log options
+const LOG_DATEFILE uint32 = 	0x00000001 // if this bit is present, the log will keep a separate log for the day
+const LOGDBG_HOOKS uint32 = 	0x00000010 // if this bit is present, webhook setup will be disabled
+const LOG_JSON uint32 = 		0x00000100 // if this bit is present, all logging will be done in JSON format regardless of hook-specific options
 // the logger.
 type EvermindHippocampus struct {
-	options byte
+	options uint32
 	writer LogWriter
 	webhooks []url.URL
 }
