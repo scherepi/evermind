@@ -4,10 +4,12 @@ import (
 	"uuid"
 	"net"
 )
-
+``
 type ServiceManager struct {
-
+	LoadedModules []Service; // an array of all the modules this ServiceManager currently has loaded
 }
+
+
 
 type ServiceStatus int;
 

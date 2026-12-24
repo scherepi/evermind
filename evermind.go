@@ -13,6 +13,8 @@ import (
 	"syscall"
 
 	"github.com/scherepi/evermind/internal/modules/auth"
+	"github.com/scherepi/evermind/internal/modules/services"
+	"github.com/scherepi/evermind/internal/modules/util" 
 )
 
 // Begun 11/22/2026 by guac, with the hopes of building something from scratch.
@@ -20,6 +22,7 @@ import (
 var startupMessages = [...]string{
 	"oh boy, time to serve again",
 	"evermind whirring, vibrating, foaming into being",
+	"thunder rolls in from unseen mountains",
 };
 
 func main() {
